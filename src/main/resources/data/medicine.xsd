@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- Одиниці вимірювання (обмеження) -->
+    <xs:simpleType name="UnitType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="mg"/>
+            <xs:enumeration value="ml"/>
+            <xs:enumeration value="pcs"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:element name="Medicine">
+        <xs:complexType>
+            <!-- Нефіксований порядок елементів Drug -->
+            <xs:choice maxOccurs="unbounded" minOccurs="0">
+                <xs:element name="Drug" type="DrugType"/>
+            </xs:choice>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="DrugType">
+        <xs:sequence>
+            <xs:element name="Name" type="xs:string"/>
+            <xs:element name="Pharm" type="xs:string"/>
+            <xs:element name="Group" type="xs:string"/>
+            <xs:element name="Analogs" minOccurs="0">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="Analog" type="xs:string" maxOccurs="unbounded"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="Versions">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="Version" type="VersionType" maxOccurs="unbounded"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+        <!-- Унікальний ID -->
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="VersionType">
+        <xs:sequence>
+            <xs:element name="Manufacturer" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="Certificate">
+                            <xs:complexType>
+                                <xs:attribute name="number" type="xs:string" use="required"/>
+                                <xs:attribute name="issueDate" type="xs:date" use="required"/>
+                                <xs:attribute name="expDate" type="xs:date" use="required"/>
+                                <xs:attribute name="org" type="xs:string" use="required"/>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="Package">
+                            <xs:complexType>
+                                <xs:attribute name="type" type="xs:string" use="required"/>
+                                <xs:attribute name="quantity" type="xs:int" use="required"/>
+                                <xs:attribute name="price" type="xs:decimal" use="required"/>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="Dosage">
+                            <xs:complexType>
+                                <xs:attribute name="dose" type="xs:decimal" use="required"/>
+                                <xs:attribute name="unit" type="UnitType" use="required"/>
+                                <xs:attribute name="frequency" type="xs:string" use="required"/>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+        <xs:attribute name="type" type="xs:string" use="required"/>
+    </xs:complexType>
+</xs:schema>
