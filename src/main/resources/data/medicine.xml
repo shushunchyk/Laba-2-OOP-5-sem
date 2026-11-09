@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Medicine xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="medicine.xsd">
+    <Drug id="D1">
+        <Name>Paracetamol</Name>
+        <Pharm>Darnitsa</Pharm>
+        <Group>Painkillers</Group>
+        <Analogs>
+            <Analog>Panadol</Analog>
+        </Analogs>
+        <Versions>
+            <Version type="Tablets">
+                <Manufacturer>
+                    <Certificate number="UA123" issueDate="2022-01-01" expDate="2027-01-01" org="MOH"/>
+                    <Package type="Blister" quantity="10" price="25.50"/>
+                    <Dosage dose="500" unit="mg" frequency="2 times a day"/>
+                </Manufacturer>
+            </Version>
+        </Versions>
+    </Drug>
+    <Drug id="D2">
+        <Name>Amoxicillin</Name>
+        <Pharm>Kyivmed</Pharm>
+        <Group>Antibiotics</Group>
+        <Versions>
+            <Version type="Capsules">
+                <Manufacturer>
+                    <Certificate number="UA456" issueDate="2021-05-01" expDate="2026-05-01" org="MOH"/>
+                    <Package type="Bottle" quantity="20" price="150.00"/>
+                    <Dosage dose="250" unit="mg" frequency="3 times a day"/>
+                </Manufacturer>
+            </Version>
+        </Versions>
+    </Drug>
+</Medicine>
